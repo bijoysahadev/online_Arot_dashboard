@@ -7,18 +7,28 @@ import toast, { Toaster } from 'react-hot-toast';
 import { useSelector } from 'react-redux';
 import slugify from 'react-slugify';
 const CreateProduct = () => {
+  let [image,setImage]=useState("")
   let [slug,setSlug]=useState()
+   
+    let handleImage=(e)=>{{
+      setImage(e.target.files[0]);
+      
+    }}
  const onFinish = async values =>  {
     console.log(values.name);
-    
+   
   // console.log(values.Categoryname);
    let data = await axios.post("http://localhost:3000/api/v1/product/createproduct",{
  name:values.productname,
  description:values.productdescription,
- image:values.image,
+ image:image,
  sellprice:values.sellprice,
  regularprice:values.regularprice,
  slug:slug,
+   },{
+    headers:{
+      "Content-Type":"multipart/form-data"
+    }
    })
   console.log(data);
   
@@ -43,7 +53,8 @@ const CreateProduct = () => {
     <div>
 
 
-        <Form
+        <Form 
+        
         name="basic"
         labelCol={{ span: 8 }}
         wrapperCol={{ span: 16 }}
@@ -76,7 +87,7 @@ const CreateProduct = () => {
           name="image"
           rules={[{ required: true, message: 'Please input your Product image' }]}
         >
-          <Input  type="file" />
+          <Input  onChange={handleImage} type="file" />
         </Form.Item>
         <Form.Item
           label="Regular Price"
