@@ -28,6 +28,7 @@ import ViewCategeroy from "../Pages/ViewCategeroy";
 import CreateDiscount from "../Pages/CreateDiscount";
 import ViewDiscount from '../Pages/ViewDisocunt'
 import CreateSubCaterogry from "../Pages/CreateSubCaterogry";
+// 
 const router = createBrowserRouter(
   createRoutesFromElements(
     <>
